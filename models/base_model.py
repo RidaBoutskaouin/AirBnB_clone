@@ -27,6 +27,8 @@ class BaseModel:
             self.created_at = datetime.now()
             self.updated_at = datetime.now()
             models.storage.new(self)
+        if not hasattr(self, 'id'):
+            self.id = str(uuid.uuid4())
 
     def save(self):
         """updates the public instance attribute

@@ -85,6 +85,14 @@ class TestBaseModel(unittest.TestCase):
         self.assertEqual(new_base.created_at, base.created_at)
         self.assertEqual(new_base.updated_at, base.updated_at)
 
+    def test_kwargs_instantiation_no_id(self):
+        """Test instantiation from kwargs without id"""
+        my_dict = {'created_at': '2017-09-28T21:05:54.119427',
+                   'updated_at': '2017-09-28T21:05:54.119427'}
+        new_base = BaseModel(**my_dict)
+        self.assertTrue(hasattr(new_base, "id"))
+        self.assertIsInstance(new_base.id, str)
+
 
 if __name__ == "__main__":
     unittest.main()
